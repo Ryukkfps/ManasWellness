@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ConditionalHeader from "@/components/ConditionalHeader";
 import ConditionalFooter from "@/components/ConditionalFooter";
+import SplashScreen from "@/components/SplashScreen";
 import { ALL_FONT_VARIABLES } from "@/lib/fonts";
 import { getThemePreset, getFontPair } from "@/lib/theme-presets";
 import { prisma } from "@/lib/prisma";
@@ -63,6 +64,7 @@ export default async function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: themeOverrideCss }} />
       </head>
       <body className="antialiased flex flex-col min-h-screen bg-cream text-ink">
+        <SplashScreen />
         <ConditionalHeader />
         <main className="flex-grow">
           {children}

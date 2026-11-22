@@ -1,4 +1,6 @@
 import HeroCarousel from "@/components/HeroCarousel";
+import TherapistBentoGallery from "@/components/TherapistBentoGallery";
+import ScrollReveal from "@/components/ScrollReveal";
 import ContentSections from "@/components/ContentSections";
 import ServicesDisplay from "@/components/ServicesDisplay";
 import ReviewsDisplay from "@/components/ReviewsDisplay";
@@ -74,45 +76,30 @@ export default async function Home() {
         </Container>
       </Section>
 
-      {/* Therapist intro */}
+      {/* Therapist intro — scrubbed bento gallery that docks into a photo
+          + bio layout, replacing what used to be a separate static section */}
       {therapist && (
-        <Section tone="sage">
-          <Container className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="rounded-3xl overflow-hidden aspect-[4/5]">
-              {therapist.photo && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={therapist.photo} alt={therapist.fullName} className="w-full h-full object-cover" />
-              )}
-            </div>
-            <div className="flex flex-col gap-4">
-              <Eyebrow>About your therapist</Eyebrow>
-              <H2>{therapist.fullName}</H2>
-              {therapist.title && <p className="text-sage-700 font-medium">{therapist.title}</p>}
-              {therapist.shortBio && (
-                <div
-                  className="rich-text-content text-ink-muted"
-                  dangerouslySetInnerHTML={{ __html: therapist.shortBio }}
-                />
-              )}
-              <div>
-                <ButtonLink href="/about" variant="secondary">Learn more about me</ButtonLink>
-              </div>
-            </div>
-          </Container>
-        </Section>
+        <TherapistBentoGallery
+          photo={therapist.photo}
+          fullName={therapist.fullName}
+          title={therapist.title}
+          shortBio={therapist.shortBio}
+        />
       )}
 
       {/* Services teaser */}
       <Section tone="cream">
         <Container>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <Eyebrow>How I can help</Eyebrow>
-            <H2 className="mt-3">Services tailored to where you are</H2>
-          </div>
-          <ServicesDisplay limit={6} />
-          <div className="text-center mt-12">
-            <ButtonLink href="/services" variant="secondary">View all services</ButtonLink>
-          </div>
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <Eyebrow>How I can help</Eyebrow>
+              <H2 className="mt-3">Services tailored to where you are</H2>
+            </div>
+            <ServicesDisplay limit={6} />
+            <div className="text-center mt-12">
+              <ButtonLink href="/services" variant="secondary">View all services</ButtonLink>
+            </div>
+          </ScrollReveal>
         </Container>
       </Section>
 

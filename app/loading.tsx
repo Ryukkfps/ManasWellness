@@ -2,22 +2,19 @@ import Image from "next/image";
 
 // Shown by Next.js automatically while a route segment's server data is
 // loading (our pages are force-dynamic with Prisma calls, so this covers
-// navigations between pages).
+// navigations between pages). Full-screen so it reads as a branded splash,
+// not a small widget — the logo itself is the loading indicator.
 export default function Loading() {
   return (
-    <div className="loader-delayed flex flex-col items-center justify-center gap-4 min-h-[60vh] py-24">
-      <div className="relative w-14 h-14">
-        <div className="absolute inset-0 rounded-full border-4 border-sage-100" />
-        <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-sage-700 animate-spin" />
-        <Image
-          src="/brand/logo.svg"
-          alt=""
-          width={500}
-          height={500}
-          className="absolute inset-1.5 w-11 h-11 rounded-full object-cover"
-        />
-      </div>
-      <p className="text-sm text-ink-muted tracking-wide">Loading…</p>
+    <div className="loader-delayed fixed inset-0 z-50 flex items-center justify-center bg-cream">
+      <Image
+        src="/brand/logo.svg"
+        alt="Manas Wellness"
+        width={500}
+        height={500}
+        priority
+        className="w-20 h-20 rounded-lg object-cover animate-pulse"
+      />
     </div>
   );
 }
