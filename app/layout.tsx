@@ -63,7 +63,11 @@ export default async function RootLayout({
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeOverrideCss }} />
       </head>
-      <body className="antialiased flex flex-col min-h-screen bg-cream text-ink">
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's
+          cz-shortcut-listen) inject attributes on <body> before React
+          hydrates. Only silences attribute mismatches on this element, not
+          its children. */}
+      <body suppressHydrationWarning className="antialiased flex flex-col min-h-screen bg-cream text-ink">
         <SplashScreen />
         <ConditionalHeader />
         <main className="flex-grow">

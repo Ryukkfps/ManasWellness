@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Menu, X, LayoutDashboard, Image as ImageIcon, Briefcase, Mail, Star,
-  Phone, FileText, Info, UserCircle, CalendarHeart, ClipboardList, BookOpen, Palette,
+  Phone, FileText, Info, UserCircle, CalendarHeart, ClipboardList, BookOpen, Palette, ListChecks, LayoutGrid,
 } from 'lucide-react';
 import SignOutButton from '@/components/admin/SignOutButton';
 
@@ -24,6 +24,8 @@ const menuItems = [
   { name: 'Therapist Profile', icon: UserCircle, href: '/admin/profile' },
   { name: 'Content', icon: FileText, href: '/admin/content' },
   { name: 'Carousel', icon: ImageIcon, href: '/admin/carousel' },
+  { name: 'Concerns Section', icon: ListChecks, href: '/admin/concerns' },
+  { name: 'Bento Gallery', icon: LayoutGrid, href: '/admin/bento-images' },
   { name: 'About Us', icon: Info, href: '/admin/about' },
   { name: 'Contact Info', icon: Phone, href: '/admin/contact-info' },
   { name: 'Legal Pages', icon: FileText, href: '/admin/legal-pages' },

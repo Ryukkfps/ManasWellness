@@ -14,6 +14,16 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model ConcernItem
+ * 
+ */
+export type ConcernItem = $Result.DefaultSelection<Prisma.$ConcernItemPayload>
+/**
+ * Model BentoImage
+ * 
+ */
+export type BentoImage = $Result.DefaultSelection<Prisma.$BentoImagePayload>
+/**
  * Model User
  * 
  */
@@ -2512,6 +2522,120 @@ export namespace Prisma {
   /**
    * Models
    */
+
+  /**
+   * Model ConcernItem
+   */
+
+
+
+
+
+  export type ConcernItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    label?: boolean
+    icon?: boolean
+  }, ExtArgs["result"]["concernItem"]>
+
+
+  export type ConcernItemSelectScalar = {
+    label?: boolean
+    icon?: boolean
+  }
+
+
+  export type $ConcernItemPayload = {
+    name: "ConcernItem"
+    objects: {}
+    scalars: {
+      label: string
+      icon: string
+    }
+    composites: {}
+  }
+
+  type ConcernItemGetPayload<S extends boolean | null | undefined | ConcernItemDefaultArgs> = $Result.GetResult<Prisma.$ConcernItemPayload, S>
+
+
+
+
+
+  /**
+   * Fields of the ConcernItem model
+   */ 
+  interface ConcernItemFieldRefs {
+    readonly label: FieldRef<"ConcernItem", 'String'>
+    readonly icon: FieldRef<"ConcernItem", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConcernItem without action
+   */
+  export type ConcernItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConcernItem
+     */
+    select?: ConcernItemSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BentoImage
+   */
+
+
+
+
+
+  export type BentoImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    url?: boolean
+    alt?: boolean
+  }, ExtArgs["result"]["bentoImage"]>
+
+
+  export type BentoImageSelectScalar = {
+    url?: boolean
+    alt?: boolean
+  }
+
+
+  export type $BentoImagePayload = {
+    name: "BentoImage"
+    objects: {}
+    scalars: {
+      url: string
+      alt: string
+    }
+    composites: {}
+  }
+
+  type BentoImageGetPayload<S extends boolean | null | undefined | BentoImageDefaultArgs> = $Result.GetResult<Prisma.$BentoImagePayload, S>
+
+
+
+
+
+  /**
+   * Fields of the BentoImage model
+   */ 
+  interface BentoImageFieldRefs {
+    readonly url: FieldRef<"BentoImage", 'String'>
+    readonly alt: FieldRef<"BentoImage", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BentoImage without action
+   */
+  export type BentoImageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BentoImage
+     */
+    select?: BentoImageSelect<ExtArgs> | null
+  }
+
 
   /**
    * Model User
@@ -13047,6 +13171,8 @@ export namespace Prisma {
     cookieConsentEnabled: boolean | null
     themePreset: string | null
     fontPair: string | null
+    concernsEyebrow: string | null
+    concernsHeading: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13061,6 +13187,8 @@ export namespace Prisma {
     cookieConsentEnabled: boolean | null
     themePreset: string | null
     fontPair: string | null
+    concernsEyebrow: string | null
+    concernsHeading: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -13075,6 +13203,8 @@ export namespace Prisma {
     cookieConsentEnabled: number
     themePreset: number
     fontPair: number
+    concernsEyebrow: number
+    concernsHeading: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -13091,6 +13221,8 @@ export namespace Prisma {
     cookieConsentEnabled?: true
     themePreset?: true
     fontPair?: true
+    concernsEyebrow?: true
+    concernsHeading?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13105,6 +13237,8 @@ export namespace Prisma {
     cookieConsentEnabled?: true
     themePreset?: true
     fontPair?: true
+    concernsEyebrow?: true
+    concernsHeading?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -13119,6 +13253,8 @@ export namespace Prisma {
     cookieConsentEnabled?: true
     themePreset?: true
     fontPair?: true
+    concernsEyebrow?: true
+    concernsHeading?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -13206,6 +13342,8 @@ export namespace Prisma {
     cookieConsentEnabled: boolean
     themePreset: string
     fontPair: string
+    concernsEyebrow: string | null
+    concernsHeading: string | null
     createdAt: Date
     updatedAt: Date
     _count: SiteSettingsCountAggregateOutputType | null
@@ -13237,6 +13375,10 @@ export namespace Prisma {
     cookieConsentEnabled?: boolean
     themePreset?: boolean
     fontPair?: boolean
+    concernsEyebrow?: boolean
+    concernsHeading?: boolean
+    concerns?: boolean | ConcernItemDefaultArgs<ExtArgs>
+    bentoImages?: boolean | BentoImageDefaultArgs<ExtArgs>
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSettings"]>
@@ -13252,10 +13394,13 @@ export namespace Prisma {
     cookieConsentEnabled?: boolean
     themePreset?: boolean
     fontPair?: boolean
+    concernsEyebrow?: boolean
+    concernsHeading?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
+  export type SiteSettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $SiteSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SiteSettings"
@@ -13270,10 +13415,15 @@ export namespace Prisma {
       cookieConsentEnabled: boolean
       themePreset: string
       fontPair: string
+      concernsEyebrow: string | null
+      concernsHeading: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["siteSettings"]>
-    composites: {}
+    composites: {
+      concerns: Prisma.$ConcernItemPayload[]
+      bentoImages: Prisma.$BentoImagePayload[]
+    }
   }
 
   type SiteSettingsGetPayload<S extends boolean | null | undefined | SiteSettingsDefaultArgs> = $Result.GetResult<Prisma.$SiteSettingsPayload, S>
@@ -13673,6 +13823,8 @@ export namespace Prisma {
     readonly cookieConsentEnabled: FieldRef<"SiteSettings", 'Boolean'>
     readonly themePreset: FieldRef<"SiteSettings", 'String'>
     readonly fontPair: FieldRef<"SiteSettings", 'String'>
+    readonly concernsEyebrow: FieldRef<"SiteSettings", 'String'>
+    readonly concernsHeading: FieldRef<"SiteSettings", 'String'>
     readonly createdAt: FieldRef<"SiteSettings", 'DateTime'>
     readonly updatedAt: FieldRef<"SiteSettings", 'DateTime'>
   }
@@ -13688,6 +13840,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * Filter, which SiteSettings to fetch.
      */
     where: SiteSettingsWhereUniqueInput
@@ -13702,6 +13858,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * Filter, which SiteSettings to fetch.
      */
     where: SiteSettingsWhereUniqueInput
@@ -13715,6 +13875,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SiteSettings
      */
     select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
     /**
      * Filter, which SiteSettings to fetch.
      */
@@ -13760,6 +13924,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * Filter, which SiteSettings to fetch.
      */
     where?: SiteSettingsWhereInput
@@ -13804,6 +13972,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * Filter, which SiteSettings to fetch.
      */
     where?: SiteSettingsWhereInput
@@ -13843,6 +14015,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * The data needed to create a SiteSettings.
      */
     data: XOR<SiteSettingsCreateInput, SiteSettingsUncheckedCreateInput>
@@ -13866,6 +14042,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SiteSettings
      */
     select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
     /**
      * The data needed to update a SiteSettings.
      */
@@ -13899,6 +14079,10 @@ export namespace Prisma {
      */
     select?: SiteSettingsSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
+    /**
      * The filter to search for the SiteSettings to update in case it exists.
      */
     where: SiteSettingsWhereUniqueInput
@@ -13920,6 +14104,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SiteSettings
      */
     select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
     /**
      * Filter which SiteSettings to delete.
      */
@@ -13972,6 +14160,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the SiteSettings
      */
     select?: SiteSettingsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SiteSettingsInclude<ExtArgs> | null
   }
 
 
@@ -20980,6 +21172,8 @@ export namespace Prisma {
     cookieConsentEnabled: 'cookieConsentEnabled',
     themePreset: 'themePreset',
     fontPair: 'fontPair',
+    concernsEyebrow: 'concernsEyebrow',
+    concernsHeading: 'concernsHeading',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -22046,6 +22240,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFilter<"SiteSettings"> | boolean
     themePreset?: StringFilter<"SiteSettings"> | string
     fontPair?: StringFilter<"SiteSettings"> | string
+    concernsEyebrow?: StringNullableFilter<"SiteSettings"> | string | null
+    concernsHeading?: StringNullableFilter<"SiteSettings"> | string | null
+    concerns?: ConcernItemCompositeListFilter | ConcernItemObjectEqualityInput[]
+    bentoImages?: BentoImageCompositeListFilter | BentoImageObjectEqualityInput[]
     createdAt?: DateTimeFilter<"SiteSettings"> | Date | string
     updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
   }
@@ -22060,6 +22258,10 @@ export namespace Prisma {
     cookieConsentEnabled?: SortOrder
     themePreset?: SortOrder
     fontPair?: SortOrder
+    concernsEyebrow?: SortOrder
+    concernsHeading?: SortOrder
+    concerns?: ConcernItemOrderByCompositeAggregateInput
+    bentoImages?: BentoImageOrderByCompositeAggregateInput
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -22077,6 +22279,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFilter<"SiteSettings"> | boolean
     themePreset?: StringFilter<"SiteSettings"> | string
     fontPair?: StringFilter<"SiteSettings"> | string
+    concernsEyebrow?: StringNullableFilter<"SiteSettings"> | string | null
+    concernsHeading?: StringNullableFilter<"SiteSettings"> | string | null
+    concerns?: ConcernItemCompositeListFilter | ConcernItemObjectEqualityInput[]
+    bentoImages?: BentoImageCompositeListFilter | BentoImageObjectEqualityInput[]
     createdAt?: DateTimeFilter<"SiteSettings"> | Date | string
     updatedAt?: DateTimeFilter<"SiteSettings"> | Date | string
   }, "id">
@@ -22091,6 +22297,8 @@ export namespace Prisma {
     cookieConsentEnabled?: SortOrder
     themePreset?: SortOrder
     fontPair?: SortOrder
+    concernsEyebrow?: SortOrder
+    concernsHeading?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SiteSettingsCountOrderByAggregateInput
@@ -22111,6 +22319,8 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolWithAggregatesFilter<"SiteSettings"> | boolean
     themePreset?: StringWithAggregatesFilter<"SiteSettings"> | string
     fontPair?: StringWithAggregatesFilter<"SiteSettings"> | string
+    concernsEyebrow?: StringNullableWithAggregatesFilter<"SiteSettings"> | string | null
+    concernsHeading?: StringNullableWithAggregatesFilter<"SiteSettings"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"SiteSettings"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SiteSettings"> | Date | string
   }
@@ -23567,6 +23777,10 @@ export namespace Prisma {
     cookieConsentEnabled?: boolean
     themePreset?: string
     fontPair?: string
+    concernsEyebrow?: string | null
+    concernsHeading?: string | null
+    concerns?: XOR<ConcernItemListCreateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListCreateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23581,6 +23795,10 @@ export namespace Prisma {
     cookieConsentEnabled?: boolean
     themePreset?: string
     fontPair?: string
+    concernsEyebrow?: string | null
+    concernsHeading?: string | null
+    concerns?: XOR<ConcernItemListCreateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListCreateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23594,6 +23812,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFieldUpdateOperationsInput | boolean
     themePreset?: StringFieldUpdateOperationsInput | string
     fontPair?: StringFieldUpdateOperationsInput | string
+    concernsEyebrow?: NullableStringFieldUpdateOperationsInput | string | null
+    concernsHeading?: NullableStringFieldUpdateOperationsInput | string | null
+    concerns?: XOR<ConcernItemListUpdateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListUpdateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23607,6 +23829,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFieldUpdateOperationsInput | boolean
     themePreset?: StringFieldUpdateOperationsInput | string
     fontPair?: StringFieldUpdateOperationsInput | string
+    concernsEyebrow?: NullableStringFieldUpdateOperationsInput | string | null
+    concernsHeading?: NullableStringFieldUpdateOperationsInput | string | null
+    concerns?: XOR<ConcernItemListUpdateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListUpdateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23621,6 +23847,10 @@ export namespace Prisma {
     cookieConsentEnabled?: boolean
     themePreset?: string
     fontPair?: string
+    concernsEyebrow?: string | null
+    concernsHeading?: string | null
+    concerns?: XOR<ConcernItemListCreateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListCreateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -23634,6 +23864,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFieldUpdateOperationsInput | boolean
     themePreset?: StringFieldUpdateOperationsInput | string
     fontPair?: StringFieldUpdateOperationsInput | string
+    concernsEyebrow?: NullableStringFieldUpdateOperationsInput | string | null
+    concernsHeading?: NullableStringFieldUpdateOperationsInput | string | null
+    concerns?: XOR<ConcernItemListUpdateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListUpdateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -23647,6 +23881,10 @@ export namespace Prisma {
     cookieConsentEnabled?: BoolFieldUpdateOperationsInput | boolean
     themePreset?: StringFieldUpdateOperationsInput | string
     fontPair?: StringFieldUpdateOperationsInput | string
+    concernsEyebrow?: NullableStringFieldUpdateOperationsInput | string | null
+    concernsHeading?: NullableStringFieldUpdateOperationsInput | string | null
+    concerns?: XOR<ConcernItemListUpdateEnvelopeInput, ConcernItemCreateInput> | ConcernItemCreateInput[]
+    bentoImages?: XOR<BentoImageListUpdateEnvelopeInput, BentoImageCreateInput> | BentoImageCreateInput[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -24823,6 +25061,42 @@ export namespace Prisma {
     yearsExperience?: SortOrder
   }
 
+  export type ConcernItemCompositeListFilter = {
+    equals?: ConcernItemObjectEqualityInput[]
+    every?: ConcernItemWhereInput
+    some?: ConcernItemWhereInput
+    none?: ConcernItemWhereInput
+    isEmpty?: boolean
+    isSet?: boolean
+  }
+
+  export type ConcernItemObjectEqualityInput = {
+    label: string
+    icon: string
+  }
+
+  export type BentoImageCompositeListFilter = {
+    equals?: BentoImageObjectEqualityInput[]
+    every?: BentoImageWhereInput
+    some?: BentoImageWhereInput
+    none?: BentoImageWhereInput
+    isEmpty?: boolean
+    isSet?: boolean
+  }
+
+  export type BentoImageObjectEqualityInput = {
+    url: string
+    alt: string
+  }
+
+  export type ConcernItemOrderByCompositeAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BentoImageOrderByCompositeAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SiteSettingsCountOrderByAggregateInput = {
     id?: SortOrder
     siteName?: SortOrder
@@ -24833,6 +25107,8 @@ export namespace Prisma {
     cookieConsentEnabled?: SortOrder
     themePreset?: SortOrder
     fontPair?: SortOrder
+    concernsEyebrow?: SortOrder
+    concernsHeading?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -24847,6 +25123,8 @@ export namespace Prisma {
     cookieConsentEnabled?: SortOrder
     themePreset?: SortOrder
     fontPair?: SortOrder
+    concernsEyebrow?: SortOrder
+    concernsHeading?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -24861,6 +25139,8 @@ export namespace Prisma {
     cookieConsentEnabled?: SortOrder
     themePreset?: SortOrder
     fontPair?: SortOrder
+    concernsEyebrow?: SortOrder
+    concernsHeading?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -25257,6 +25537,38 @@ export namespace Prisma {
     push?: string | string[]
   }
 
+  export type ConcernItemListCreateEnvelopeInput = {
+    set?: ConcernItemCreateInput | ConcernItemCreateInput[]
+  }
+
+  export type ConcernItemCreateInput = {
+    label: string
+    icon: string
+  }
+
+  export type BentoImageListCreateEnvelopeInput = {
+    set?: BentoImageCreateInput | BentoImageCreateInput[]
+  }
+
+  export type BentoImageCreateInput = {
+    url: string
+    alt: string
+  }
+
+  export type ConcernItemListUpdateEnvelopeInput = {
+    set?: ConcernItemCreateInput | ConcernItemCreateInput[]
+    push?: ConcernItemCreateInput | ConcernItemCreateInput[]
+    updateMany?: ConcernItemUpdateManyInput
+    deleteMany?: ConcernItemDeleteManyInput
+  }
+
+  export type BentoImageListUpdateEnvelopeInput = {
+    set?: BentoImageCreateInput | BentoImageCreateInput[]
+    push?: BentoImageCreateInput | BentoImageCreateInput[]
+    updateMany?: BentoImageUpdateManyInput
+    deleteMany?: BentoImageDeleteManyInput
+  }
+
   export type GalleryImageCreateNestedManyWithoutEventInput = {
     create?: XOR<GalleryImageCreateWithoutEventInput, GalleryImageUncheckedCreateWithoutEventInput> | GalleryImageCreateWithoutEventInput[] | GalleryImageUncheckedCreateWithoutEventInput[]
     connectOrCreate?: GalleryImageCreateOrConnectWithoutEventInput | GalleryImageCreateOrConnectWithoutEventInput[]
@@ -25645,6 +25957,22 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type ConcernItemWhereInput = {
+    AND?: ConcernItemWhereInput | ConcernItemWhereInput[]
+    OR?: ConcernItemWhereInput[]
+    NOT?: ConcernItemWhereInput | ConcernItemWhereInput[]
+    label?: StringFilter<"ConcernItem"> | string
+    icon?: StringFilter<"ConcernItem"> | string
+  }
+
+  export type BentoImageWhereInput = {
+    AND?: BentoImageWhereInput | BentoImageWhereInput[]
+    OR?: BentoImageWhereInput[]
+    NOT?: BentoImageWhereInput | BentoImageWhereInput[]
+    url?: StringFilter<"BentoImage"> | string
+    alt?: StringFilter<"BentoImage"> | string
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -25670,6 +25998,24 @@ export namespace Prisma {
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
     isSet?: boolean
+  }
+
+  export type ConcernItemUpdateManyInput = {
+    where: ConcernItemWhereInput
+    data: ConcernItemUpdateInput
+  }
+
+  export type ConcernItemDeleteManyInput = {
+    where: ConcernItemWhereInput
+  }
+
+  export type BentoImageUpdateManyInput = {
+    where: BentoImageWhereInput
+    data: BentoImageUpdateInput
+  }
+
+  export type BentoImageDeleteManyInput = {
+    where: BentoImageWhereInput
   }
 
   export type GalleryImageCreateWithoutEventInput = {
@@ -26002,6 +26348,16 @@ export namespace Prisma {
     submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ConcernItemUpdateInput = {
+    label?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BentoImageUpdateInput = {
+    url?: StringFieldUpdateOperationsInput | string
+    alt?: StringFieldUpdateOperationsInput | string
+  }
+
   export type GalleryImageCreateManyEventInput = {
     id?: string
     imageUrl: string
@@ -26102,6 +26458,14 @@ export namespace Prisma {
      * @deprecated Use SurveyResponseCountOutputTypeDefaultArgs instead
      */
     export type SurveyResponseCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SurveyResponseCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ConcernItemDefaultArgs instead
+     */
+    export type ConcernItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConcernItemDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use BentoImageDefaultArgs instead
+     */
+    export type BentoImageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = BentoImageDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */

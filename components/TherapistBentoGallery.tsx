@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, H2 } from "@/components/ui/Heading";
+import { DEFAULT_BENTO_CENTER } from "@/lib/bento-images";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, Flip);
@@ -17,24 +18,14 @@ interface Props {
   fullName: string;
   title?: string | null;
   shortBio?: string | null;
+  // The 7 photos around the therapist's own, already resolved against the
+  // defaults (see lib/bento-images.ts), in grid-cell order.
+  surroundingImages: { src: string; alt: string }[];
 }
 
-// Placeholder photos (practice-space / wellness vibe) until real photography
-// is supplied for the other 7 cells — TherapistProfile only has one `photo`
-// field, no multi-image gallery. Index 2 (the center column, nth-child(3)
-// in globals.css) is the card that survives into the docked layout, so it
-// always uses the real therapist photo when available.
-const PLACEHOLDER_PHOTOS = [
-  { src: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=900", alt: "A counselling conversation in progress" },
-  { src: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&q=80&w=700", alt: "Session notes on a desk" },
-  { src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=700", alt: "A calm, modern practice space" },
-  { src: "https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&q=80&w=700", alt: "A mindfulness practice outdoors" },
-  { src: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=700", alt: "A quiet moment of meditation" },
-  { src: "https://images.unsplash.com/photo-1520206183501-b80df61043c2?auto=format&fit=crop&q=80&w=700", alt: "Rest and recovery" },
-  { src: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=700", alt: "Grounding, hands-on activity" },
-  { src: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=700", alt: "A nourishing, balanced meal" },
-];
-
+// Index 2 (the center column, nth-child(3) in globals.css) is the card that
+// survives into the docked layout, so it always shows the therapist's own
+// photo; the other 7 cells take `surroundingImages` in order.
 const CENTER_INDEX = 2;
 
 // Scrubbed bento gallery, adapted from GSAP's "scrubbed bento gallery" demo
@@ -45,7 +36,7 @@ const CENTER_INDEX = 2;
 // bio text fades in on the right — landing on the same two-column layout
 // the site used before, just arrived at via an animated transition instead
 // of a separate static section.
-export default function TherapistBentoGallery({ photo, fullName, title, shortBio }: Props) {
+export default function TherapistBentoGallery({ photo, fullName, title, shortBio, surroundingImages }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -140,16 +131,17 @@ export default function TherapistBentoGallery({ photo, fullName, title, shortBio
   return (
     <div ref={wrapRef} className="bento-gallery-wrap">
       <div ref={galleryRef} className="bento-gallery">
-        {PLACEHOLDER_PHOTOS.map((placeholder, i) => {
+        {Array.from({ length: surroundingImages.length + 1 }, (_, i) => {
           const isCenter = i === CENTER_INDEX;
-          const src = isCenter && photo ? photo : placeholder.src;
-          const alt = isCenter ? fullName : placeholder.alt;
+          const cell = isCenter
+            ? { src: photo || DEFAULT_BENTO_CENTER.src, alt: photo ? fullName : DEFAULT_BENTO_CENTER.alt }
+            : surroundingImages[i < CENTER_INDEX ? i : i - 1];
           return (
             <div
               key={i}
               className={`bento-gallery__item${isCenter ? " bento-gallery__item--center" : ""}`}
             >
-              <Image src={src} alt={alt} fill sizes="33vw" className="object-cover" />
+              <Image src={cell.src} alt={cell.alt} fill sizes="33vw" className="object-cover" />
             </div>
           );
         })}

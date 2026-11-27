@@ -160,6 +160,21 @@ model TherapistProfile {
   updatedAt        DateTime @updatedAt
 }
 
+// One item in the landing page's "Is this for you?" row. `icon` is a key into
+// lib/home-concerns.ts CONCERN_ICONS (lucide components can't be stored).
+type ConcernItem {
+  label String
+  icon  String
+}
+
+// One surrounding photo in the landing page's therapist bento gallery.
+// Stored positionally (7 slots, see lib/bento-images.ts); an empty `url`
+// means "use the default stock photo for this slot".
+type BentoImage {
+  url String
+  alt String
+}
+
 // Singleton site-wide settings — makes SEO fields CMS-editable.
 model SiteSettings {
   id                   String   @id @default(auto()) @map("_id") @db.ObjectId
@@ -171,6 +186,15 @@ model SiteSettings {
   cookieConsentEnabled Boolean  @default(false)
   themePreset          String   @default("plum-gold") // key into lib/theme-presets.ts THEME_PRESETS
   fontPair             String   @default("fraunces-jakarta") // key into lib/theme-presets.ts FONT_PAIRS
+  // Landing page "Is this for you?" section. Null/empty falls back to the
+  // defaults in lib/home-concerns.ts, so no reseed is needed.
+  concernsEyebrow      String?
+  concernsHeading      String?
+  concerns             ConcernItem[]
+  // Landing page therapist bento gallery: the 7 photos around the therapist's
+  // own photo. Lives here (not on TherapistProfile) because /api/profile
+  // overwrites every field on save, so it can't take a partial update.
+  bentoImages          BentoImage[]
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 }

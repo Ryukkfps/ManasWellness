@@ -9,17 +9,12 @@ import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H2 } from "@/components/ui/Heading";
 import { Card } from "@/components/ui/Card";
 import { prisma } from "@/lib/prisma";
-import { HeartHandshake, Users2, Sprout, CalendarHeart, MapPin } from "lucide-react";
+import { CONCERN_ICONS, resolveConcerns } from "@/lib/home-concerns";
+import { resolveBentoImages } from "@/lib/bento-images";
+import { MapPin } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-
-const CONCERNS = [
-  { icon: HeartHandshake, label: "Anxiety & Stress" },
-  { icon: Users2, label: "Relationships" },
-  { icon: Sprout, label: "Grief & Transitions" },
-  { icon: CalendarHeart, label: "Self-Esteem" },
-];
 
 const STEPS = [
   { title: "Reach out", description: "Send a message or enquiry about what you're looking for." },
@@ -37,9 +32,10 @@ export default async function Home() {
   let slides: any[] = [];
   let therapist: any = null;
   let upcomingEvents: any[] = [];
+  let settings: any = null;
 
   try {
-    [slides, therapist, upcomingEvents] = await Promise.all([
+    [slides, therapist, upcomingEvents, settings] = await Promise.all([
       prisma.carouselSlide.findMany({ where: { isActive: true }, orderBy: { order: 'asc' } }),
       prisma.therapistProfile.findFirst(),
       prisma.event.findMany({
@@ -47,10 +43,16 @@ export default async function Home() {
         orderBy: { startDate: 'asc' },
         take: 3,
       }),
+      prisma.siteSettings.findFirst({
+        select: { concernsEyebrow: true, concernsHeading: true, concerns: true, bentoImages: true },
+      }),
     ]);
   } catch (error) {
     console.error('Database error:', error);
   }
+
+  const concerns = resolveConcerns(settings);
+  const bentoImages = resolveBentoImages(settings?.bentoImages);
 
   return (
     <div className="flex flex-col">
@@ -60,18 +62,24 @@ export default async function Home() {
       <Section tone="cream">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <Eyebrow>Is this for you?</Eyebrow>
-            <H2 className="mt-3">Whatever brought you here, you don't have to carry it alone</H2>
+            <Eyebrow>{concerns.eyebrow}</Eyebrow>
+            <H2 className="mt-3">{concerns.heading}</H2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {CONCERNS.map((c) => (
-              <div key={c.label} className="flex flex-col items-center gap-3 text-center">
-                <div className="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center">
-                  <c.icon className="w-6 h-6 text-sage-700" aria-hidden="true" />
+          <div className="flex flex-wrap justify-center gap-4">
+            {concerns.items.map((c, i) => {
+              const Icon = (CONCERN_ICONS[c.icon] ?? CONCERN_ICONS.heart).Icon;
+              return (
+                <div
+                  key={i}
+                  className="flex flex-col items-center gap-3 text-center basis-[calc(50%-0.5rem)] md:basis-[calc(25%-0.75rem)]"
+                >
+                  <div className="w-14 h-14 rounded-2xl bg-sage-100 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-sage-700" aria-hidden="true" />
+                  </div>
+                  <span className="text-sm font-medium text-ink">{c.label}</span>
                 </div>
-                <span className="text-sm font-medium text-ink">{c.label}</span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </Section>
@@ -84,6 +92,7 @@ export default async function Home() {
           fullName={therapist.fullName}
           title={therapist.title}
           shortBio={therapist.shortBio}
+          surroundingImages={bentoImages}
         />
       )}
 
