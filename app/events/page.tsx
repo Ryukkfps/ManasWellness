@@ -4,6 +4,7 @@ import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1, H3 } from "@/components/ui/Heading";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Calendar, MapPin } from "lucide-react";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -22,8 +23,7 @@ function EventCard({ event }: { event: any }) {
     >
       <div className="aspect-[16/9] bg-sand overflow-hidden">
         {event.bannerImage && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={event.bannerImage} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <Media ambient src={event.bannerImage} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         )}
       </div>
       <div className="p-6 flex flex-col gap-2">

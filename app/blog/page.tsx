@@ -4,6 +4,7 @@ import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1, H3 } from "@/components/ui/Heading";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { BookOpen } from "lucide-react";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -48,8 +49,7 @@ export default async function BlogPage() {
                 >
                   <div className="aspect-[16/9] bg-sand overflow-hidden">
                     {post.coverImage && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <Media ambient src={post.coverImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     )}
                   </div>
                   <div className="p-6 flex flex-col gap-2">

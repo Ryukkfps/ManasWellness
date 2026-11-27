@@ -4,6 +4,7 @@ import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1 } from "@/components/ui/Heading";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Image as ImageIcon } from "lucide-react";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -50,8 +51,8 @@ export default async function GalleryPage() {
                   href={`/events/${image.event.slug}`}
                   className="group relative rounded-2xl overflow-hidden aspect-square block"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Media
+                    ambient
                     src={image.imageUrl}
                     alt={image.caption || image.event.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

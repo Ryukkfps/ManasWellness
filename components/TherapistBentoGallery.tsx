@@ -8,6 +8,8 @@ import { Flip } from "gsap/Flip";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow, H2 } from "@/components/ui/Heading";
 import { DEFAULT_BENTO_CENTER } from "@/lib/bento-images";
+import { isVideoUrl } from "@/lib/media";
+import Media from "@/components/Media";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, Flip);
@@ -141,7 +143,11 @@ export default function TherapistBentoGallery({ photo, fullName, title, shortBio
               key={i}
               className={`bento-gallery__item${isCenter ? " bento-gallery__item--center" : ""}`}
             >
-              <Image src={cell.src} alt={cell.alt} fill sizes="33vw" className="object-cover" />
+              {isVideoUrl(cell.src) ? (
+                <Media ambient src={cell.src} alt={cell.alt} className="absolute inset-0 h-full w-full object-cover" />
+              ) : (
+                <Image src={cell.src} alt={cell.alt} fill sizes="33vw" className="object-cover" />
+              )}
             </div>
           );
         })}

@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/events', label: 'Events' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/blog', label: 'Blog' },
   { href: '/reviews', label: 'Testimonials' },
 ];
@@ -24,7 +25,7 @@ export default function Header() {
           <Logo />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -38,14 +39,14 @@ export default function Header() {
 
         <Link
           href="/contact"
-          className="hidden md:inline-flex items-center rounded-full bg-sage-700 text-cream px-6 py-2.5 text-sm font-semibold hover:bg-sage-800 transition-colors"
+          className="hidden lg:inline-flex items-center rounded-full bg-sage-700 text-cream px-6 py-2.5 text-sm font-semibold hover:bg-sage-800 transition-colors"
         >
           Get in Touch
         </Link>
 
         <button
           type="button"
-          className="md:hidden p-2 -mr-2 text-ink"
+          className="lg:hidden p-2 -mr-2 text-ink"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((open) => !open)}
@@ -55,7 +56,7 @@ export default function Header() {
       </div>
 
       {mobileOpen && (
-        <nav className="md:hidden border-t border-line bg-cream px-6 py-6 flex flex-col gap-1">
+        <nav className="lg:hidden border-t border-line bg-cream px-6 py-6 flex flex-col gap-1">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Field';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 import {
   BENTO_SLOT_LABELS, BENTO_SLOT_COUNT, DEFAULT_BENTO_IMAGES, MAX_BENTO_ALT, type BentoImage,
 } from '@/lib/bento-images';
@@ -103,10 +105,9 @@ export default function AdminBentoImages() {
                 key={index}
                 className="bg-white rounded-2xl shadow-[0_8px_30px_rgba(43,47,44,0.06)] p-4 flex flex-col sm:flex-row gap-4"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Media
+                  ambient
                   src={preview}
-                  alt=""
                   className="w-full sm:w-36 h-36 object-cover rounded-xl shrink-0 bg-sage-100"
                 />
                 <div className="flex-1 min-w-0 flex flex-col gap-3">
@@ -118,8 +119,8 @@ export default function AdminBentoImages() {
                   </div>
                   <input
                     type="file"
-                    accept="image/*"
-                    aria-label={`Upload photo for ${BENTO_SLOT_LABELS[index]}`}
+                    accept={MEDIA_ACCEPT}
+                    aria-label={`Upload photo or video for ${BENTO_SLOT_LABELS[index]}`}
                     disabled={uploadingIndex === index}
                     onChange={(e) => {
                       const f = e.target.files?.[0];
@@ -155,7 +156,7 @@ export default function AdminBentoImages() {
         <Button onClick={handleSave} disabled={saving || uploadingIndex !== null}>
           {saving ? 'Saving...' : 'Save Changes'}
         </Button>
-        <p className="text-xs text-ink-muted mt-2">Photos must be under 5 MB. JPG, PNG, WebP or GIF.</p>
+        <p className="text-xs text-ink-muted mt-2">{MEDIA_HINT}.</p>
       </div>
     </div>
   );

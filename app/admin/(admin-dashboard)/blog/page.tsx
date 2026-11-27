@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, BookOpen } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 import { Field, Input, Textarea, Select } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
@@ -92,6 +94,9 @@ export default function AdminBlog() {
       if (res.ok) {
         const result = await res.json();
         setForm((prev) => ({ ...prev, coverImage: result.filePath }));
+      } else {
+        const error = await res.json().catch(() => null);
+        alert(`Upload failed: ${error?.error ?? 'please try again'}`);
       }
     } finally {
       setUploading(false);
@@ -157,16 +162,19 @@ export default function AdminBlog() {
             <Field label="Content" htmlFor="content" required>
               <RichTextEditor value={form.content} onChange={(value) => setForm({ ...form, content: value })} />
             </Field>
-            <Field label="Cover Image" htmlFor="coverImage">
+            <Field label="Cover Image or Video" htmlFor="coverImage" hint={MEDIA_HINT}>
               <div className="space-y-2">
                 <input
                   type="file"
-                  accept="image/*"
+                  accept={MEDIA_ACCEPT}
                   disabled={uploading}
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f); }}
                   className="block w-full text-sm text-ink-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-sage-700 file:text-cream hover:file:bg-sage-800"
                 />
-                <Input value={form.coverImage} onChange={(e) => setForm({ ...form, coverImage: e.target.value })} placeholder="Or paste an image URL" />
+                <Input value={form.coverImage} onChange={(e) => setForm({ ...form, coverImage: e.target.value })} placeholder="Or paste an image or video URL" />
+                {form.coverImage && (
+                  <Media ambient src={form.coverImage} alt="Preview" className="h-24 w-40 object-cover rounded-xl" />
+                )}
               </div>
             </Field>
             <div className="grid grid-cols-2 gap-4">

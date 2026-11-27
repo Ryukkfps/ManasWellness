@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1 } from "@/components/ui/Heading";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
@@ -43,8 +44,7 @@ export default async function AboutPage() {
             } items-center gap-12 md:gap-16`}
           >
             <div className="w-full md:w-1/2 rounded-3xl overflow-hidden aspect-4/5 max-w-md mx-auto">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={section.image} alt={section.title} className="w-full h-full object-cover" />
+              <Media src={section.image} alt={section.title} className="w-full h-full object-cover" />
             </div>
             <div className="w-full md:w-1/2 flex flex-col gap-4">
               {section.subtitle && <Eyebrow>{section.subtitle}</Eyebrow>}
@@ -69,8 +69,7 @@ export default async function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               <div className="rounded-3xl overflow-hidden aspect-4/5 max-w-md mx-auto w-full">
                 {therapist.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={therapist.photo} alt={therapist.fullName} className="w-full h-full object-cover" />
+                  <Media src={therapist.photo} alt={therapist.fullName} className="w-full h-full object-cover" />
                 )}
               </div>
               <div className="flex flex-col gap-6">

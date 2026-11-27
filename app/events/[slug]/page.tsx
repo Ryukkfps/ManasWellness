@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1 } from "@/components/ui/Heading";
 import { Calendar, MapPin } from "lucide-react";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 async function getEvent(slug: string) {
@@ -51,8 +52,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
       {event.bannerImage && (
         <Container className="max-w-4xl -mt-8 relative z-10">
           <div className="rounded-3xl overflow-hidden aspect-video">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={event.bannerImage} alt={event.title} className="w-full h-full object-cover" />
+            <Media src={event.bannerImage} alt={event.title} className="w-full h-full object-cover" />
           </div>
         </Container>
       )}
@@ -70,8 +70,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {event.images.map((image) => (
                 <div key={image.id} className="rounded-2xl overflow-hidden aspect-square">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image.imageUrl} alt={image.caption || event.title} className="w-full h-full object-cover" />
+                  <Media src={image.imageUrl} alt={image.caption || event.title} className="w-full h-full object-cover" />
                 </div>
               ))}
             </div>

@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, Eye, EyeOff, Briefcase } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 
 const MODE_OPTIONS = [
   { value: 'IN_PERSON', label: 'In-person' },
@@ -412,10 +414,10 @@ export default function AdminServices() {
                   </label>
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Upload image (JPG, PNG, GIF, WebP - Max 5MB)</label>
+                      <label className="block text-xs text-gray-500 mb-1">Upload image or video — {MEDIA_HINT}</label>
                       <input
                         type="file"
-                        accept="image/*"
+                        accept={MEDIA_ACCEPT}
                         onChange={async (e) => {
                           const file = e.target.files?.[0];
                           if (file) {
@@ -444,7 +446,8 @@ export default function AdminServices() {
                     {formData.image && (
                       <div className="mt-2">
                         <p className="text-sm text-gray-600 mb-2">Preview:</p>
-                        <img
+                        <Media
+                          ambient
                           src={formData.image}
                           alt="Preview"
                           className="h-20 w-32 object-cover rounded border"

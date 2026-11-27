@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 
 interface AboutSection {
   id: string;
@@ -254,11 +256,12 @@ export default function AboutManagement() {
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">Image</label>
+                    <label className="block text-sm font-medium text-gray-700">Image or video</label>
+                    <p className="text-xs text-gray-500">{MEDIA_HINT}</p>
                     <div className="mt-1 space-y-3">
                       <input
                         type="file"
-                        accept="image/*"
+                        accept={MEDIA_ACCEPT}
                         onChange={async (e) => {
                           const file = e.target.files?.[0];
                           if (file) await handleFileUpload(file);
@@ -267,7 +270,7 @@ export default function AboutManagement() {
                         disabled={uploadingImage}
                       />
                       {formData.image && (
-                        <img src={formData.image} alt="Preview" className="h-32 w-auto object-cover rounded border" />
+                        <Media ambient src={formData.image} alt="Preview" className="h-32 w-auto object-cover rounded border" />
                       )}
                     </div>
                   </div>
@@ -323,7 +326,7 @@ export default function AboutManagement() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <div className="shrink-0 h-20 w-32 bg-gray-200 rounded overflow-hidden">
-                      <img src={section.image} alt={section.title} className="h-full w-full object-cover" />
+                      <Media ambient src={section.image} alt={section.title} className="h-full w-full object-cover" />
                     </div>
                     <div className="ml-4">
                       <h4 className="text-lg font-medium text-gray-900">{section.title}</h4>

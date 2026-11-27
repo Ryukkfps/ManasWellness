@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, CalendarHeart, Image as ImageIcon, X } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 import { Field, Input, Textarea } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
@@ -103,6 +105,9 @@ export default function AdminEvents() {
       if (res.ok) {
         const result = await res.json();
         setForm((prev) => ({ ...prev, bannerImage: result.filePath }));
+      } else {
+        const error = await res.json().catch(() => null);
+        alert(`Upload failed: ${error?.error ?? 'please try again'}`);
       }
     } finally {
       setUploading(false);
@@ -128,6 +133,9 @@ export default function AdminEvents() {
           setGalleryEvent(updated);
           await fetchEvents();
         }
+      } else {
+        const error = await uploadRes.json().catch(() => null);
+        alert(`Upload failed: ${error?.error ?? 'please try again'}`);
       }
     } finally {
       setUploadingGallery(false);
@@ -215,16 +223,19 @@ export default function AdminEvents() {
             <Field label="Location" htmlFor="location" hint="Optional">
               <Input id="location" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
             </Field>
-            <Field label="Banner Image" htmlFor="bannerImage">
+            <Field label="Banner Image or Video" htmlFor="bannerImage" hint={MEDIA_HINT}>
               <div className="space-y-2">
                 <input
                   type="file"
-                  accept="image/*"
+                  accept={MEDIA_ACCEPT}
                   disabled={uploading}
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) handleBannerUpload(f); }}
                   className="block w-full text-sm text-ink-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-sage-700 file:text-cream hover:file:bg-sage-800"
                 />
-                <Input value={form.bannerImage} onChange={(e) => setForm({ ...form, bannerImage: e.target.value })} placeholder="Or paste an image URL" />
+                <Input value={form.bannerImage} onChange={(e) => setForm({ ...form, bannerImage: e.target.value })} placeholder="Or paste an image or video URL" />
+                {form.bannerImage && (
+                  <Media ambient src={form.bannerImage} alt="Preview" className="h-24 w-40 object-cover rounded-xl" />
+                )}
               </div>
             </Field>
             <div className="flex items-center gap-2">
@@ -241,9 +252,10 @@ export default function AdminEvents() {
         <Modal open={!!galleryEvent} onClose={() => setGalleryEvent(null)} title={`Gallery — ${galleryEvent?.title || ''}`}>
           {galleryEvent && (
             <div className="space-y-4">
+              <p className="text-xs text-ink-muted">{MEDIA_HINT}</p>
               <input
                 type="file"
-                accept="image/*"
+                accept={MEDIA_ACCEPT}
                 disabled={uploadingGallery}
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleGalleryUpload(f); }}
                 className="block w-full text-sm text-ink-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-sage-700 file:text-cream hover:file:bg-sage-800"
@@ -251,8 +263,7 @@ export default function AdminEvents() {
               <div className="grid grid-cols-3 gap-3">
                 {galleryEvent.images.map((image) => (
                   <div key={image.id} className="relative aspect-square rounded-xl overflow-hidden group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image.imageUrl} alt={image.caption || ''} className="w-full h-full object-cover" />
+                    <Media ambient src={image.imageUrl} alt={image.caption || ''} className="w-full h-full object-cover" />
                     <button
                       onClick={() => handleDeleteImage(image.id)}
                       className="absolute top-1 right-1 bg-black/60 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"

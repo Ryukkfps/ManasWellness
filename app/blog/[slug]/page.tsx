@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { Section, Container } from "@/components/ui/Section";
 import { Eyebrow, H1, H3 } from "@/components/ui/Heading";
+import Media from "@/components/Media";
 import type { Metadata } from "next";
 
 async function getPost(slug: string) {
@@ -54,8 +55,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {post.coverImage && (
         <Container className="max-w-4xl -mt-8 relative z-10">
           <div className="rounded-3xl overflow-hidden aspect-video">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.coverImage} alt={post.title} className="w-full h-full object-cover" />
+            <Media src={post.coverImage} alt={post.title} className="w-full h-full object-cover" />
           </div>
         </Container>
       )}

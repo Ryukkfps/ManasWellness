@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Media from '@/components/Media';
+import { isVideoUrl } from '@/lib/media';
 
 interface ContentSection {
   id: string;
@@ -49,12 +51,19 @@ export default function ContentSections() {
         <section
           key={section.id}
           className="relative rounded-3xl overflow-hidden min-h-[380px] flex items-center"
-          style={{
-            backgroundImage: `url(${section.backgroundImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
+          style={
+            isVideoUrl(section.backgroundImage)
+              ? undefined
+              : {
+                  backgroundImage: `url(${section.backgroundImage})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                }
+          }
         >
+          {isVideoUrl(section.backgroundImage) && (
+            <Media ambient src={section.backgroundImage} alt={section.title} className="absolute inset-0 h-full w-full object-cover" />
+          )}
           <div
             className="absolute inset-0 bg-ink"
             style={{ opacity: section.overlayOpacity }}

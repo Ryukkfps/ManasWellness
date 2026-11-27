@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 
 interface CarouselSlide {
   id: string;
@@ -272,10 +274,10 @@ export default function CarouselManagement() {
                     <div className="mt-1 space-y-3">
                       {/* File Upload */}
                       <div>
-                        <label className="block text-xs text-gray-500 mb-1">Upload new image (JPG, PNG, GIF, WebP - Max 5MB)</label>
+                        <label className="block text-xs text-gray-500 mb-1">Upload new image or video — {MEDIA_HINT}</label>
                         <input
                           type="file"
-                          accept="image/*"
+                          accept={MEDIA_ACCEPT}
                           onChange={async (e) => {
                             const file = e.target.files?.[0];
                             if (file) {
@@ -307,13 +309,11 @@ export default function CarouselManagement() {
                       {formData.image && (
                         <div className="mt-2">
                           <p className="text-sm text-gray-600 mb-2">Preview:</p>
-                          <img
+                          <Media
+                            ambient
                             src={formData.image}
                             alt="Preview"
                             className="h-20 w-32 object-cover rounded border"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = '/placeholder.svg';
-                            }}
                           />
                           <p className="text-xs text-gray-500 mt-1">Path: {formData.image}</p>
                         </div>
@@ -413,13 +413,11 @@ export default function CarouselManagement() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
                       <div className="shrink-0 h-16 w-24 bg-gray-200 rounded overflow-hidden">
-                        <img
+                        <Media
+                          ambient
                           src={slide.image}
                           alt={slide.title}
                           className="h-full w-full object-cover"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = '/placeholder.svg';
-                          }}
                         />
                       </div>
                       <div className="ml-4">

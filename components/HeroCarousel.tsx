@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import Media from '@/components/Media';
+import { isVideoUrl } from '@/lib/media';
 
 interface Slide {
   id: string;
@@ -49,13 +51,17 @@ export default function HeroCarousel({ initialSlides }: { initialSlides: Slide[]
           }`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/25 to-transparent z-10" />
-          <Image
-            src={slide.image}
-            alt={slide.title}
-            fill
-            className="object-cover"
-            priority={index === 0}
-          />
+          {isVideoUrl(slide.image) ? (
+            <Media ambient src={slide.image} alt={slide.title} className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              className="object-cover"
+              priority={index === 0}
+            />
+          )}
 
           <div className="relative z-20 h-full flex flex-col items-start justify-center text-left text-cream px-6 md:px-16 max-w-2xl">
             <span className="text-sm tracking-[0.12em] font-semibold uppercase mb-4 text-sand">

@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import { Field, Input } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 
 interface Profile {
   fullName: string;
@@ -72,6 +74,9 @@ export default function TherapistProfilePage() {
       if (response.ok) {
         const result = await response.json();
         setForm((prev) => ({ ...prev, photo: result.filePath }));
+      } else {
+        const error = await response.json().catch(() => null);
+        alert(`Upload failed: ${error?.error ?? 'please try again'}`);
       }
     } finally {
       setUploading(false);
@@ -124,19 +129,18 @@ export default function TherapistProfilePage() {
             <Input id="title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           </Field>
 
-          <Field label="Photo" htmlFor="photo">
+          <Field label="Photo or video" htmlFor="photo" hint={MEDIA_HINT}>
             <div className="space-y-2">
               <input
                 type="file"
-                accept="image/*"
+                accept={MEDIA_ACCEPT}
                 disabled={uploading}
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f); }}
                 className="block w-full text-sm text-ink-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-sage-700 file:text-cream hover:file:bg-sage-800"
               />
-              <Input id="photo" value={form.photo} onChange={(e) => setForm({ ...form, photo: e.target.value })} placeholder="Or paste an image URL" />
+              <Input id="photo" value={form.photo} onChange={(e) => setForm({ ...form, photo: e.target.value })} placeholder="Or paste an image or video URL" />
               {form.photo && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={form.photo} alt="Preview" className="h-24 w-24 object-cover rounded-xl" />
+                <Media ambient src={form.photo} alt="Preview" className="h-24 w-24 object-cover rounded-xl" />
               )}
             </div>
           </Field>

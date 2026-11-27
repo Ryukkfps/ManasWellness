@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, Eye, EyeOff, Image as ImageIcon, ArrowUp, ArrowDown } from 'lucide-react';
+import Media from '@/components/Media';
+import { MEDIA_ACCEPT, MEDIA_HINT } from '@/lib/media';
 
 interface ContentSection {
   id: string;
@@ -412,10 +414,10 @@ export default function AdminContent() {
                   <div className="space-y-3">
                     {/* File Upload */}
                     <div>
-                      <label className="block text-xs text-gray-500 mb-1">Upload new image (JPG, PNG, GIF, WebP - Max 5MB)</label>
+                      <label className="block text-xs text-gray-500 mb-1">Upload new image or video — {MEDIA_HINT}</label>
                       <input
                         type="file"
-                        accept="image/*"
+                        accept={MEDIA_ACCEPT}
                         onChange={async (e) => {
                           const file = e.target.files?.[0];
                           if (file) {
@@ -447,13 +449,11 @@ export default function AdminContent() {
                     {formData.backgroundImage && (
                       <div className="mt-2">
                         <p className="text-sm text-gray-600 mb-2">Preview:</p>
-                        <img
+                        <Media
+                          ambient
                           src={formData.backgroundImage}
                           alt="Preview"
                           className="h-20 w-32 object-cover rounded border"
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwIiB5PSI1MCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iIGZpbGw9IiM5OTkiPkltYWdlPC90ZXh0Pjwvc3ZnPg==';
-                          }}
                         />
                         <p className="text-xs text-gray-500 mt-1">Path: {formData.backgroundImage}</p>
                       </div>
